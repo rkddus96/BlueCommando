@@ -18,27 +18,29 @@ public class BlueCommando : ModuleRules
 			"StateTreeModule",
 			"GameplayStateTreeModule",
 			"UMG",
-			"Slate"
+			"Slate",
+			"AnimGraphRuntime"
 		});
 
 		PrivateDependencyModuleNames.AddRange(new string[] { });
 
 		PublicIncludePaths.AddRange(new string[] {
-			"BlueCommando",
-			"BlueCommando/Variant_Platforming",
-			"BlueCommando/Variant_Platforming/Animation",
-			"BlueCommando/Variant_Combat",
-			"BlueCommando/Variant_Combat/AI",
-			"BlueCommando/Variant_Combat/Animation",
-			"BlueCommando/Variant_Combat/Gameplay",
-			"BlueCommando/Variant_Combat/Interfaces",
-			"BlueCommando/Variant_Combat/UI",
-			"BlueCommando/Variant_SideScrolling",
-			"BlueCommando/Variant_SideScrolling/AI",
-			"BlueCommando/Variant_SideScrolling/Gameplay",
-			"BlueCommando/Variant_SideScrolling/Interfaces",
-			"BlueCommando/Variant_SideScrolling/UI"
-		});
+            "BlueCommando",
+			"BlueCommando/DefaultSource",
+			"BlueCommando/DefaultSource/Variant_Platforming",
+			"BlueCommando/DefaultSource/Variant_Platforming/Animation",
+			"BlueCommando/DefaultSource/Variant_Combat",
+			"BlueCommando/DefaultSource/Variant_Combat/AI",
+			"BlueCommando/DefaultSource/Variant_Combat/Animation",
+			"BlueCommando/DefaultSource/Variant_Combat/Gameplay",
+			"BlueCommando/DefaultSource/Variant_Combat/Interfaces",
+			"BlueCommando/DefaultSource/Variant_Combat/UI",
+			"BlueCommando/DefaultSource/Variant_SideScrolling",
+			"BlueCommando/DefaultSource/Variant_SideScrolling/AI",
+			"BlueCommando/DefaultSource/Variant_SideScrolling/Gameplay",
+			"BlueCommando/DefaultSource/Variant_SideScrolling/Interfaces",
+			"BlueCommando/DefaultSource/Variant_SideScrolling/UI"
+        });
 
 		// Uncomment if you are using Slate UI
 		// PrivateDependencyModuleNames.AddRange(new string[] { "Slate", "SlateCore" });

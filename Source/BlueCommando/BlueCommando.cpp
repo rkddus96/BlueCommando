@@ -6,3 +6,4 @@
 IMPLEMENT_PRIMARY_GAME_MODULE( FDefaultGameModuleImpl, BlueCommando, "BlueCommando" );
 
 DEFINE_LOG_CATEGORY(LogBlueCommando)
+DEFINE_LOG_CATEGORY(LogBCNetwork)
