@@ -21,21 +21,32 @@ void UBCStatComponent::BeginPlay()
 
 float UBCStatComponent::ApplyDamage(float InDamage)
 {
-	const float PrevHP = CurrentHP;
-	const float ActualDamage = FMath::Clamp<float>(InDamage, 0, InDamage);
-	SetHP(FMath::Clamp<float>(PrevHP - ActualDamage, 0, MaxHP));
-	if (CurrentHP <= KINDA_SMALL_NUMBER)
-	{
-		OnHPZero.Broadcast();
-	}
+	const float ActualDamage = FMath::Clamp<float>(InDamage, 0, CurrentHP);
+
+	SetHP(CurrentHP - ActualDamage);
 
 	return ActualDamage;
 }
 
 void UBCStatComponent::SetHP(float NewHP)
 {
+	const float PrevHP = CurrentHP;
+
 	CurrentHP = FMath::Clamp<float>(NewHP, 0.f, MaxHP);
 
+	if (CurrentHP <= UE_KINDA_SMALL_NUMBER)
+	{
+		CurrentHP = 0.f;
+	}
+
+	if (CurrentHP == PrevHP)
+		return;
+
 	OnHPChanged.Broadcast(CurrentHP);
+
+	if (CurrentHP <= UE_KINDA_SMALL_NUMBER)
+	{
+		OnHPZero.Broadcast();
+	}
 }
 

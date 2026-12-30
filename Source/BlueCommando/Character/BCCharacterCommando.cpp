@@ -7,6 +7,7 @@
 #include "Engine/World.h"
 #include "DrawDebugHelpers.h"
 #include "Physics/BCCollision.h"
+#include "Engine/DamageEvents.h"
 
 
 ABCCharacterCommando::ABCCharacterCommando()
@@ -80,13 +81,12 @@ void ABCCharacterCommando::Fire()
 
 	if (AttackHitCheck(HitResult))
 	{
+		FDamageEvent DamageEvent;
 		AActor* HitActor = HitResult.GetActor();
+		if (HitActor)
+		{
+			HitActor->TakeDamage(50.f, DamageEvent, GetController(), this);
+		}
 
-		UE_LOG(
-			LogBlueCommando,
-			Log,
-			TEXT("Hit Actor : %s"),
-			*GetNameSafe(HitActor)
-		);
 	}
 }

@@ -57,6 +57,7 @@ void ABCCharacterPlayer::PostInitializeComponents()
 	//Editor에 설정이 되어 있는지
 	ensure(HPBarComponent->GetWidgetClass());
 
+
 }
 
 void ABCCharacterPlayer::BeginPlay()

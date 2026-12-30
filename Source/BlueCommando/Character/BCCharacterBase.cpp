@@ -41,12 +41,16 @@ void ABCCharacterBase::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
 
 float ABCCharacterBase::TakeDamage(float DamageAmount, FDamageEvent const& DamageEvent, AController* EventInstigator, AActor* DamageCauser)
 {
-	Super::TakeDamage(DamageAmount, DamageEvent, EventInstigator, DamageCauser);
+	const float ActualDamage = Super::TakeDamage(
+		DamageAmount,
+		DamageEvent,
+		EventInstigator,
+		DamageCauser);
 
-	SetDead();
+	if (ActualDamage <= 0.f)
+		return 0.f;
 
-
-	return 0.0f;
+	return Stat->ApplyDamage(ActualDamage);
 }
 
 bool ABCCharacterBase::AttackHitCheck(FHitResult& OutHitResult)
@@ -69,8 +73,12 @@ void ABCCharacterBase::PlayDeadAnimation()
 
 
 	UAnimInstance* AnimInstance = GetMesh()->GetAnimInstance();
-	AnimInstance->StopAllMontages(0.0f);
-	AnimInstance->Montage_Play(DeathMontage, 1.0f);
+
+	if (AnimInstance && DeathMontage)
+	{
+		AnimInstance->StopAllMontages(0.0f);
+		AnimInstance->Montage_Play(DeathMontage, 1.0f);
+	}
 
 }
 
