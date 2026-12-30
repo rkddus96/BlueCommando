@@ -3,6 +3,11 @@
 
 #include "Character/BCCharacterCommando.h"
 #include "BlueCommando.h"
+#include "Camera/CameraComponent.h"
+#include "Engine/World.h"
+#include "DrawDebugHelpers.h"
+#include "Physics/BCCollision.h"
+
 
 ABCCharacterCommando::ABCCharacterCommando()
 {
@@ -10,7 +15,7 @@ ABCCharacterCommando::ABCCharacterCommando()
 
 void ABCCharacterCommando::StartPrimaryAction(const FInputActionValue& Value)
 {
-	AB_LOG(LogBlueCommando, Log, TEXT(" %s "), TEXT("Start PrimaryAction"));
+	Fire();
 }
 
 void ABCCharacterCommando::StopPrimaryAction(const FInputActionValue& Value)
@@ -33,4 +38,55 @@ void ABCCharacterCommando::StartUtilityAction(const FInputActionValue& Value)
 
 void ABCCharacterCommando::StopUtilityAction(const FInputActionValue& Value)
 {
+}
+
+bool ABCCharacterCommando::AttackHitCheck(FHitResult& OutHitResult)
+{
+
+	const float AttackRange = 10000.f;
+	const FVector Start = Camera->GetComponentLocation();
+	const FVector Direction = Camera->GetForwardVector();
+	const FVector End = Start + Direction * AttackRange;
+
+	FCollisionQueryParams Params;
+	Params.AddIgnoredActor(this);
+
+	const bool bHit = GetWorld()->LineTraceSingleByChannel(
+		OutHitResult,
+		Start,
+		End,
+		CCHANNEL_BCACTION,
+		Params
+	);
+
+	DrawDebugLine(
+		GetWorld(),
+		Start,
+		bHit ? OutHitResult.ImpactPoint : End,
+		bHit ? FColor::Green : FColor::Red,
+		false,
+		3.0f,
+		0,
+		2.0f
+	);
+
+
+	return bHit;
+}
+
+void ABCCharacterCommando::Fire()
+{
+	FHitResult HitResult;
+
+	if (AttackHitCheck(HitResult))
+	{
+		AActor* HitActor = HitResult.GetActor();
+
+		UE_LOG(
+			LogBlueCommando,
+			Log,
+			TEXT("Hit Actor : %s"),
+			*GetNameSafe(HitActor)
+		);
+	}
 }

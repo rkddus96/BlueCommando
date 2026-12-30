@@ -29,6 +29,8 @@ ABCCharacterPlayer::ABCCharacterPlayer()
 	SpringArm = CreateDefaultSubobject<USpringArmComponent>(TEXT("SpringArm"));
 	SpringArm->SetupAttachment(RootComponent);
 	SpringArm->TargetArmLength = 340.f;
+	SpringArm->SocketOffset.Y = 10.f;
+	SpringArm->SocketOffset.Z = 110.f;
 	SpringArm->bUsePawnControlRotation = true;
 
 	Camera = CreateDefaultSubobject<UCameraComponent>(TEXT("Camera"));

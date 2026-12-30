@@ -45,7 +45,7 @@ protected:
 
 	//Attack Hit
 	virtual float TakeDamage(float DamageAmount, struct FDamageEvent const& DamageEvent, class AController* EventInstigator, AActor* DamageCauser) override;
-
+	virtual bool AttackHitCheck(FHitResult& OutHitResult);
 
 	//Dead
 protected:

@@ -49,6 +49,11 @@ float ABCCharacterBase::TakeDamage(float DamageAmount, FDamageEvent const& Damag
 	return 0.0f;
 }
 
+bool ABCCharacterBase::AttackHitCheck(FHitResult& OutHitResult)
+{
+	return false;
+}
+
 void ABCCharacterBase::SetDead()
 {
 	// 캐릭터 이동 기능 제한

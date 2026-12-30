@@ -25,4 +25,12 @@ public:
 
 	virtual void StartUtilityAction(const FInputActionValue& Value) override;
 	virtual void StopUtilityAction(const FInputActionValue& Value) override;
+
+
+protected:
+	virtual bool AttackHitCheck(FHitResult& OutHitResult) override;
+
+private:
+	void Fire();
+
 };
