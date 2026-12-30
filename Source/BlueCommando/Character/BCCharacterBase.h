@@ -7,6 +7,8 @@
 #include "BCCharacterBase.generated.h"
 
 class UAnimMontage;
+class UBCStatComponent;
+class UAnimMontage;
 
 UCLASS()
 class BLUECOMMANDO_API ABCCharacterBase : public ACharacter
@@ -18,15 +20,19 @@ public:
 	ABCCharacterBase();
 
 protected:
-	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
+	virtual void PostInitializeComponents() override;
 
 public:	
-	// Called every frame
-	virtual void Tick(float DeltaTime) override;
 
 	// Called to bind functionality to input
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
+
+
+	//Stat
+protected:
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "State")
+	TObjectPtr<UBCStatComponent> Stat;
 
 
 	//Animation Montage
@@ -36,4 +42,14 @@ protected:
 
 	UPROPERTY(EditDefaultsOnly, Category = "Animation")
 	TObjectPtr<UAnimMontage> DeathMontage;
+
+	//Attack Hit
+	virtual float TakeDamage(float DamageAmount, struct FDamageEvent const& DamageEvent, class AController* EventInstigator, AActor* DamageCauser) override;
+
+
+	//Dead
+protected:
+
+	void PlayDeadAnimation();
+	virtual void SetDead();
 };

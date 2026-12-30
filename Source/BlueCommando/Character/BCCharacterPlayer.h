@@ -9,6 +9,7 @@
 class USpringArmComponent;
 class UCameraComponent;
 class UInputAction;
+class UWidgetComponent;
 struct FInputActionValue;
 
 /**
@@ -22,6 +23,10 @@ class BLUECOMMANDO_API ABCCharacterPlayer : public ABCCharacterBase
 public:
 	ABCCharacterPlayer();
 
+protected:
+	virtual void PostInitializeComponents() override;
+	virtual void BeginPlay() override;
+	virtual void SetDead() override;
 
 	//Components
 protected:
@@ -33,7 +38,6 @@ protected:
 	TObjectPtr<UCameraComponent> Camera;
 
 	//Animation
-
 
 
 protected:
@@ -100,4 +104,15 @@ public:
 protected:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Movement")
 	uint8 bIsLanding : 1;
+
+
+
+
+	// UI Widget
+protected:
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Widget", meta = (AllowPrivateAccess = "true"))
+	TObjectPtr<UWidgetComponent> HPBarComponent;
+
+
 };

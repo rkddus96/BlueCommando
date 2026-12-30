@@ -2,6 +2,9 @@
 
 
 #include "Character/BCCharacterBase.h"
+#include "Character/BCStatComponent.h"
+#include "GameFramework/CharacterMovementComponent.h"
+#include "Physics/BCCollision.h"
 
 // Sets default values
 ABCCharacterBase::ABCCharacterBase()
@@ -9,6 +12,8 @@ ABCCharacterBase::ABCCharacterBase()
  	// Set this character to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
 
+
+	Stat = CreateDefaultSubobject<UBCStatComponent>(TEXT("StatComponent"));
 }
 
 // Called when the game starts or when spawned
@@ -18,17 +23,49 @@ void ABCCharacterBase::BeginPlay()
 	
 }
 
-// Called every frame
-void ABCCharacterBase::Tick(float DeltaTime)
+void ABCCharacterBase::PostInitializeComponents()
 {
-	Super::Tick(DeltaTime);
+	Super::PostInitializeComponents();
 
+	Stat->OnHPZero.AddUObject(this, &ABCCharacterBase::SetDead);
 }
+
+
 
 // Called to bind functionality to input
 void ABCCharacterBase::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
+
+}
+
+float ABCCharacterBase::TakeDamage(float DamageAmount, FDamageEvent const& DamageEvent, AController* EventInstigator, AActor* DamageCauser)
+{
+	Super::TakeDamage(DamageAmount, DamageEvent, EventInstigator, DamageCauser);
+
+	SetDead();
+
+
+	return 0.0f;
+}
+
+void ABCCharacterBase::SetDead()
+{
+	// 캐릭터 이동 기능 제한
+	GetCharacterMovement()->SetMovementMode(EMovementMode::MOVE_None);
+	PlayDeadAnimation();
+	SetActorEnableCollision(false);
+
+}
+
+void ABCCharacterBase::PlayDeadAnimation()
+{
+
+
+
+	UAnimInstance* AnimInstance = GetMesh()->GetAnimInstance();
+	AnimInstance->StopAllMontages(0.0f);
+	AnimInstance->Montage_Play(DeathMontage, 1.0f);
 
 }
 
